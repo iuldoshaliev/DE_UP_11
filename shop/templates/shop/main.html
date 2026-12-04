@@ -1,0 +1,10 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Тропа — Каталог товаров{% endblock %}
+
+{% block content %}
+    <h1>Каталог товаров</h1>
+    <div id="product-list">
+        {% include 'shop/_catalog.html' %}
+    </div>
+{% endblock %}

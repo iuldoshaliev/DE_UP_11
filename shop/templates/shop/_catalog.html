@@ -1,0 +1,37 @@
+{% load static %}
+<div class="catalog-list">
+    {% for product in products %}
+        <div class="main-card {% if product.low_stock %}low-stock{% endif %}">
+            <div class="product-image">
+                <img class="product-pic"
+                     src="{% static product.image_path %}"
+                     alt="{{ product.product_name }}">
+            </div>
+
+            <div class="product-info">
+                <div class="product-title">
+                    <div class="manufacturer">{{ product.manufacturer.manufacturer_name }}</div>
+                    <h2>{{ product.product_name }}</h2>
+                </div>
+
+                <div class="product-details">
+                    <div>Категория: {{ product.category.category_name }}</div>
+                    <div>Количество: {{ product.quantity_as_word }}</div>
+                    <div>Состав: {{ product.material|default:'Не указан' }}</div>
+                </div>
+            </div>
+
+            <div class="price-info">
+                {% if product.has_discount %}
+                    <div class="old-price">{{ product.base_price|floatformat:0 }} ₽</div>
+                    <div class="discount">Скидка 25%</div>
+                    <div class="new-price">{{ product.discounted_price|floatformat:0 }} ₽</div>
+                {% else %}
+                    <div class="new-price">{{ product.base_price|floatformat:0 }} ₽</div>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>Товары не найдены.</p>
+    {% endfor %}
+</div>
